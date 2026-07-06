@@ -1,3 +1,4 @@
+
 # Budget Manager Application - Complete Documentation
 
 ## 1. Introduction
@@ -340,3 +341,5 @@ By reading and building this project, you have mastered:
 5. Preparing robust answers for backend developer interviews.
 
 Best of luck with your placements!
+
+
