@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html th:replace="~{base :: html(title='Budgets', content=~{::div.main-content})}">
+<body>
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Budgets</h2>
+        <a th:href="@{/budgets/new}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Set Budget</a>
+    </div>
+
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Category</th>
+                        <th>Budget Amount</th>
+                        <th>Used Amount</th>
+                        <th>Remaining</th>
+                        <th>Status</th>
+                        <th>Progress</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="b : ${budgets}">
+                        <td th:text="${b.categoryName}"></td>
+                        <td th:text="${'$' + b.amount}"></td>
+                        <td th:text="${'$' + b.usedAmount}"></td>
+                        <td th:text="${'$' + b.remainingAmount}"></td>
+                        <td>
+                            <span class="badge" th:classappend="${b.status.name() == 'WITHIN_BUDGET' ? 'bg-success' : (b.status.name() == 'WARNING' ? 'bg-warning text-dark' : 'bg-danger')}" th:text="${b.status}"></span>
+                        </td>
+                        <td style="width: 20%;">
+                            <div class="progress">
+                                <div class="progress-bar" th:classappend="${b.status.name() == 'WITHIN_BUDGET' ? 'bg-success' : (b.status.name() == 'WARNING' ? 'bg-warning' : 'bg-danger')}" role="progressbar" th:style="'width: ' + (${b.usagePercentage > 100 ? 100 : b.usagePercentage}) + '%'" th:aria-valuenow="${b.usagePercentage}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </td>
+                        <td>
+                            <a th:href="@{/budgets/delete/{id}(id=${b.id})}" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure?')"><i class="fa-solid fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(budgets)}">
+                        <td colspan="7" class="text-center py-4">No budgets set for this month.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

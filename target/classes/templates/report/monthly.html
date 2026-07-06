@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html th:replace="~{base :: html(title='Monthly Report', content=~{::div.main-content})}">
+<body>
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Monthly Report</h2>
+        <div>
+            <form th:action="@{/reports}" method="get" class="d-flex">
+                <select name="month" class="form-select me-2" onchange="this.form.submit()">
+                    <option th:each="m : ${#numbers.sequence(1, 12)}" th:value="${m}" th:text="${m}" th:selected="${m == report.month}"></option>
+                </select>
+                <select name="year" class="form-select" onchange="this.form.submit()">
+                    <option th:each="y : ${#numbers.sequence(2023, 2030)}" th:value="${y}" th:text="${y}" th:selected="${y == report.year}"></option>
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h5 class="text-muted">Total Income</h5>
+                <h3 class="text-success" th:text="${'$' + report.totalIncome}"></h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h5 class="text-muted">Total Expense</h5>
+                <h3 class="text-danger" th:text="${'$' + report.totalExpense}"></h3>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center p-4">
+                <h5 class="text-muted">Net Savings</h5>
+                <h3 class="text-info" th:text="${'$' + report.savings}"></h3>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h5>Highest Spending Category</h5>
+                </div>
+                <div class="card-body text-center">
+                    <h3 th:text="${report.highestSpendingCategory}"></h3>
+                    <p class="text-danger h4" th:text="${'$' + report.highestSpendingAmount}"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

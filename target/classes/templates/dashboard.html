@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html th:replace="~{base :: html(title='Dashboard', content=~{::div.main-content})}">
+<body>
+<div class="main-content">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Dashboard</h2>
+        <div>
+            <form th:action="@{/dashboard}" method="get" class="d-flex">
+                <select name="month" class="form-select me-2" onchange="this.form.submit()">
+                    <option th:each="m : ${#numbers.sequence(1, 12)}" th:value="${m}" th:text="${m}" th:selected="${m == currentMonth}"></option>
+                </select>
+                <select name="year" class="form-select" onchange="this.form.submit()">
+                    <option th:each="y : ${#numbers.sequence(2023, 2030)}" th:value="${y}" th:text="${y}" th:selected="${y == currentYear}"></option>
+                </select>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card bg-success text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Income</h5>
+                    <h3 th:text="${'$' + metrics.totalIncome}">$0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-danger text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Total Expenses</h5>
+                    <h3 th:text="${'$' + metrics.totalExpenses}">$0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card bg-info text-white">
+                <div class="card-body">
+                    <h5 class="card-title">Remaining Balance</h5>
+                    <h3 th:text="${'$' + metrics.remainingBalance}">$0</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div th:class="${'card text-white ' + (metrics.overallBudgetStatus == 'WITHIN_BUDGET' ? 'bg-primary' : (metrics.overallBudgetStatus == 'WARNING' ? 'bg-warning' : 'bg-danger'))}">
+                <div class="card-body">
+                    <h5 class="card-title">Budget Used</h5>
+                    <h3><span th:text="${metrics.budgetUsagePercentage}">0</span>%</h3>
+                    <small th:text="${metrics.overallBudgetStatus}">Status</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="card mb-4">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Recent Expenses</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="expense : ${metrics.recentTransactions}">
+                        <td th:text="${expense.date}"></td>
+                        <td th:text="${expense.categoryName}"></td>
+                        <td th:text="${expense.description}"></td>
+                        <td class="text-danger" th:text="${'-$' + expense.amount}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(metrics.recentTransactions)}">
+                        <td colspan="4" class="text-center">No recent transactions</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
